@@ -1,0 +1,42 @@
+
+================================================================================
+                           SO SÁNH VÀ ĐÁNH GIÁ
+================================================================================
+
+MỤC 1: SO SÁNH VỀ ĐỘ "MỊN" CỦA KẾT QUẢ PHÂN VÙNG
+--------------------------------------------------------------------------------
+1. Thuật toán K-Means:
+   - Gom cụm chỉ dựa vào khoảng cách màu giữa các pixel, hoàn toàn không xét đến
+     tọa độ không gian (x, y).
+   - Khi ảnh có sóng biển, mây hoặc nhiễu, các pixel tương đồng màu nằm rải rác bị gom
+     chung làm xuất hiện các đốm lấm tấm (nhiễu muối tiêu), đường ranh giới bị răng cưa.
+   - Bề mặt phân vùng không có tính liên tục không gian.
+
+2. Thuật toán Region Growing:
+   - Phát triển từ hạt giống qua các điểm lân cận liền kề thỏa mãn điều kiện ngưỡng.
+   - Luôn đảm bảo tính liên thông không gian, tạo thành một khối liền mạch bao trọn
+     đối tượng thực thể (như toàn bộ mảng trời hoặc mảng mặt nước).
+   - Đường viền và bề mặt phân vùng trơn tru, không có đốm nhiễu rời rạc bên ngoài.
+
+=> KẾT LUẬN MỤC 1:
+   Region Growing cho kết quả phân vùng "MỊN" HƠN VÀ LIỀN KHỐI HƠN so với K-Means.
+
+--------------------------------------------------------------------------------
+MỤC 2: ĐÁNH GIÁ VỀ MỨC ĐỘ PHỤ THUỘC VÀO THAM SỐ (k, SEED, NGƯỠNG T)
+--------------------------------------------------------------------------------
+1. Thuật toán K-Means (Tham số k):
+   - Phụ thuộc vào số cụm k (k quyết định mức độ chi tiết màu cần giữ lại).
+   - Mặc dù khởi tạo tâm ngẫu nhiên, thuật toán tối ưu hóa trên toàn bộ tập pixel
+     và lặp lại nhiều lần để lấy kết quả tối ưu nên rất ổn định, ít nhạy cảm với
+     sai lệch nhỏ.
+
+2. Thuật toán Region Growing (Tham số Seed và Ngưỡng T):
+   - Phụ thuộc RẤT LỚN và CỰC KỲ NHẠY CẢM vào cả 2 tham số:
+     + Điểm hạt giống (Seed): Chọn lệch vào điểm nhiễu hoặc mép biên thì vùng mọc
+       sẽ bị sai lệch hoàn toàn hoặc không thể phát triển.
+     + Ngưỡng T: Nếu T quá nhỏ, vùng bị co cụm và đứt đoạn; nếu T quá lớn, vùng sẽ
+       bị tràn (leakage) lan sang các đối tượng khác.
+
+=> KẾT LUẬN MỤC 2:
+   Region Growing PHỤ THUỘC NHIỀU VÀO THAM SỐ HƠN RẤT NHIỀU so với K-Means.
+================================================================================

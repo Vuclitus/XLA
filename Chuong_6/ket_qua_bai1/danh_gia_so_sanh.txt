@@ -1,0 +1,61 @@
+
+================================================================================
+                    C. SO SÁNH VÀ ĐÁNH GIÁ THUẬT TOÁN (SLIDE 17)
+================================================================================
+
+MỤC 1: SO SÁNH VỀ ĐỘ "MỊN" CỦA KẾT QUẢ PHÂN VÙNG
+--------------------------------------------------------------------------------
+1. Thuật toán K-Means:
+   - Cơ chế: Gom cụm toàn cục dựa trên khoảng cách Euclid trên vector màu (R, G, B)
+     hoặc mức xám giữa từng pixel với các tâm cụm C_k.
+   - Đặc điểm độ "mịn":
+     + K-means hoàn toàn KHÔNG xét đến vị trí tọa độ không gian (x, y) của pixel.
+     + Vì vậy, nếu ảnh tự nhiên có vân kết cấu (texture như gợn sóng nước biển,
+       mây trên trời, bãi cát), các pixel nhiễu cục bộ sẽ bị gán vào các cụm khác nhau,
+       tạo nên hiện tượng "nhiễu muối tiêu", vùng phân chia có nhiều đốm lấm chấm
+       và đường biên vi mô bị răng cưa, gồ ghề.
+     + Tuy nhiên, trên bình diện toàn cục, bề mặt các mảng màu được lượng tử hóa phẳng
+       đồng nhất về màu sắc.
+
+2. Thuật toán Region Growing (Lan tỏa vùng):
+   - Cơ chế: Bắt đầu từ điểm hạt giống Seed và phát triển lan tỏa qua các pixel lân cận
+     (4-lân cận hoặc 8-lân cận) thỏa mãn |I(x, y) - I(seed)| <= T.
+   - Đặc điểm độ "mịn":
+     + Luôn đảm bảo TÍNH LIÊN THÔNG KHÔNG GIAN (Spatial Connectivity): Một pixel chỉ
+       được kết nạp khi nó tiếp giáp trực tiếp với vùng đã mọc.
+     + Kết quả là các vùng tạo thành KHỐI LIỀN MẠCH, không bị các đốm nhiễu rời rạc
+       bên ngoài lọt vào. Biên của vùng mọc bao bọc trơn tru theo đường mức cường độ.
+
+==> KẾT LUẬN MỤC 1:
+    - Nếu xét về ĐỘ MỊN CỤC BỘ VÀ TÍNH LIỀN KHỐI HÌNH HỌC (Spatial Smoothness):
+      --> REGION GROWING CHO KẾT QUẢ "MỊN" HƠN RÕ RỆT, vùng không bị đứt đoạn hay lấm tấm.
+    - Nếu xét về ĐỘ PHẲNG MÀU SẮC TRÊN TOÀN DIỆN BỨC ẢNH:
+      --> K-Means tạo ra các lớp màu phân cấp sắc gọn trên toàn khung hình.
+
+--------------------------------------------------------------------------------
+MỤC 2: ĐÁNH GIÁ VỀ MỨC ĐỘ PHỤ THUỘC VÀO THAM SỐ (k, SEED, NGƯỠNG T)
+--------------------------------------------------------------------------------
+1. Thuật toán K-Means:
+   - Phụ thuộc vào tham số k (số lượng cụm cần chia, ví dụ k=3, 4, 6):
+     + Khi thay đổi k, kết quả chỉ thay đổi về mức độ chi tiết phân lớp màu (k càng lớn,
+       ảnh càng giữ được nhiều sắc thái màu trung gian).
+     + Tâm khởi tạo có thể ngẫu nhiên nhưng thuật toán lặp qua toàn bộ hàng triệu pixel
+       để cực tiểu hóa hàm khoảng cách toàn cục, và nhờ cơ chế chạy lặp nhiều lần
+       (n_init = 10 trong cv2.kmeans) nên kết quả phân cụm rất ổn định và hội tụ tốt.
+
+2. Thuật toán Region Growing:
+   - PHỤ THUỘC RẤT NHẠY CẢM VÀO CẢ VỊ TRÍ HẠT GIỐNG (Seed) VÀ NGƯỠNG T:
+     a) Điểm hạt giống (Seed):
+        * Nếu chọn điểm seed rơi vào vùng nhiễu, vùng biên giao thoa, hoặc bóng râm,
+          vùng mọc ra sẽ sai lệch hoàn toàn so với đối tượng mong muốn.
+     b) Ngưỡng chênh lệch T (Threshold):
+        * Nếu T quá nhỏ (ví dụ T < 10): Vùng bị dừng quá sớm, không bao trọn được đối tượng
+          do sự biến thiên tự nhiên của ánh sáng.
+        * Nếu T quá lớn (ví dụ T > 40): Xảy ra hiện tượng "TRÀN VÙNG" (Region Leakage),
+          vùng mọc sẽ tràn qua các khe hở biên và nuốt trọn cả các đối tượng lân cận.
+
+==> KẾT LUẬN MỤC 2:
+    --> THUẬT TOÁN REGION GROWING PHỤ THUỘC NHIỀU VÀO THAM SỐ HƠN RẤT NHIỀU.
+    Để sử dụng Region Growing hiệu quả đòi hỏi người dùng phải tinh chỉnh kỹ lưỡng
+    đồng thời cả vị trí Seed và giá trị Ngưỡng T tương ứng với từng bức ảnh cụ thể.
+================================================================================
