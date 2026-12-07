@@ -1,6 +1,8 @@
 # Xử Lý Ảnh & Thị Giác Máy Tính (XLA)
 
-Kho lưu trữ bài tập thực hành học phần **Xử lý Ảnh và Thị giác Máy tính** bằng Python, tập trung vào các thuật toán xử lý ảnh số cổ điển và ứng dụng thực tế sử dụng `OpenCV`, `NumPy` và `Matplotlib`.
+Bài Tập Môn Chuyên Đề Xử Lý Ảnh và Thị Giác Máy Tính.
+
+Kho lưu trữ bài tập thực hành bằng Python, tập trung vào các thuật toán xử lý ảnh số cổ điển và ứng dụng thực tế sử dụng `OpenCV`, `NumPy` và `Matplotlib`.
 
 ---
 
